@@ -30,7 +30,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # このリポジトリは SHA-256 形式で、actions/checkout が取得できないため tarball で取る
+      - name: Download source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" > src.tgz
+          tar xzf src.tgz --strip-components=1
+          rm src.tgz
       - name: Fill in room and floor
         env:
           ROOM: ${{ inputs.room || vars.ROOM || '〇〇〇〇' }}
