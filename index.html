@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>上映会場のご案内</title>
+<style>
+  @font-face {
+    font-family: 'DelaGothicOne';
+    src: url('DelaGothicOne-Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+  :root {
+    --bg: #F6BA3A;
+    --ink: #171310;
+    --paper: #FBF7EE;
+    --accent: #C8901E;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--ink);
+    color: var(--ink);
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 18px;
+    min-height: 100svh;
+  }
+  /* 左右のフィルムの穴 */
+  .film {
+    position: relative;
+    width: min(100%, 420px);
+    background: var(--bg);
+    padding: 34px 46px 38px;
+    border-radius: 4px;
+    animation: rise 1.4s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .film::before, .film::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 26px;
+    background-color: var(--ink);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 9px, #ECECEC 9px 21px, transparent 21px 32px);
+    background-size: 12px 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .film::before { left: 0; }
+  .film::after { right: 0; }
+  .eyebrow {
+    text-align: center;
+    font-family: Baskerville, Georgia, serif;
+    letter-spacing: .32em;
+    font-size: 12px;
+    animation: fade 1s .3s both;
+  }
+  h1 {
+    font-family: 'DelaGothicOne', 'Hiragino Sans', sans-serif;
+    font-weight: 400;
+    text-align: center;
+    font-size: clamp(30px, 10vw, 42px);
+    line-height: 1.15;
+    margin: 14px 0 22px;
+    animation: drop 1s .5s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .ticket {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 22px 20px 20px;
+    position: relative;
+    box-shadow: 0 6px 0 rgba(120, 70, 10, .18);
+    animation: fade 1.2s 1s both;
+  }
+  /* チケットの切り取り線 */
+  .ticket .cut {
+    border-top: 2px dashed rgba(23, 19, 16, .25);
+    margin: 18px -20px 16px;
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: .3em;
+    color: var(--accent);
+    font-family: Baskerville, Georgia, serif;
+  }
+  .venue {
+    margin-top: 6px;
+    font-size: 15px;
+    letter-spacing: .06em;
+  }
+  .room {
+    font-family: 'DelaGothicOne', 'Hiragino Sans', sans-serif;
+    font-size: clamp(38px, 12vw, 52px);
+    white-space: nowrap;
+    letter-spacing: .04em;
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+  .room small { font-size: .4em; margin-left: .2em; }
+  .steps {
+    list-style: none;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: .04em;
+  }
+  .steps li::before {
+    content: '▸ ';
+    color: var(--accent);
+  }
+  .footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    animation: fade 1s 1.6s both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-30px); } }
+  @keyframes fade { from { opacity: 0; } }
+</style>
+</head>
+<body>
+  <main class="film">
+    <p class="eyebrow">NOW SHOWING</p>
+    <h1>上映会場の<br>ご案内</h1>
+
+    <section class="ticket">
+      <p class="label">VENUE</p>
+      <!-- 部屋番号と階はデプロイ時に入る（README 参照） -->
+      <p class="venue">このホテルの</p>
+      <p class="room">{{ROOM}}<small>号室</small></p>
+
+      <div class="cut"></div>
+
+      <p class="label">HOW TO ENTER</p>
+      <ul class="steps">
+        <!-- ▼ 案内文は自由に書き換える -->
+        <li>エレベーターで{{FLOOR}}階へ</li>
+        <li>お部屋の前に着いたら、ノックを2回</li>
+        <li>スクリーンの準備はできています</li>
+      </ul>
+    </section>
+
+    <p class="footer">ADMIT TWO ・ 12.15</p>
+  </main>
+</body>
+</html>
