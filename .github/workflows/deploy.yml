@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       room:
-        description: 部屋番号（例: 3215）
+        description: "部屋番号（例 3215）"
         required: false
       floor:
-        description: 階（例: 32）
+        description: "階（例 32）"
         required: false
 
 permissions:
